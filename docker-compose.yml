@@ -1,0 +1,36 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: repopilot
+      POSTGRES_USER: ${DB_USER:-repopilot}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-repopilot}
+    ports:
+      - "${DB_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-repopilot} -d repopilot"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # inside the compose network the database is "db" on its container port
+      DB_URL: jdbc:postgresql://db:5432/repopilot
+      DB_USER: ${DB_USER:-repopilot}
+      DB_PASSWORD: ${DB_PASSWORD:-repopilot}
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    restart: unless-stopped
+
+volumes:
+  pgdata:

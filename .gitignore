@@ -1,0 +1,23 @@
+# Build
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Secrets
+.env
+*.local
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/node/
+src/main/resources/static/
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Claude
+.claude/settings.local.json

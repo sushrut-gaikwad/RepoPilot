@@ -1,0 +1,28 @@
+{
+  "name": "fixture-repo",
+  "description": "Small multi-language shop backend in src/test/resources/fixture-repo (8 Java, 2 Python, 2 Markdown files)",
+  "source": "src/test/resources/fixture-repo",
+  "include": [""],
+  "questions": [
+    {"q": "How are requests without a valid bearer token rejected?",
+     "expected": ["src/main/java/com/acme/shop/auth/JwtFilter.java"]},
+    {"q": "How are access tokens signed, and how is expiry checked?",
+     "expected": ["src/main/java/com/acme/shop/auth/TokenService.java"]},
+    {"q": "What discount does a large order get, and does it stack with coupons?",
+     "expected": ["src/main/java/com/acme/shop/order/OrderService.java"]},
+    {"q": "How does the code stop two checkouts from overselling the last unit in stock?",
+     "expected": ["src/main/java/com/acme/shop/inventory/InventoryRepository.java"]},
+    {"q": "What happens if sending the order confirmation email fails?",
+     "expected": ["src/main/java/com/acme/shop/notify/EmailSender.java"]},
+    {"q": "How many requests per minute can one client make, and what happens above that?",
+     "expected": ["src/main/java/com/acme/shop/config/RateLimitConfig.java"]},
+    {"q": "Which statuses can an order move through?",
+     "expected": ["src/main/java/com/acme/shop/order/Order.java"]},
+    {"q": "How is the daily revenue report produced?",
+     "expected": ["scripts/sales_report.py"]},
+    {"q": "When are abandoned shopping carts removed?",
+     "expected": ["scripts/cleanup_carts.py"]},
+    {"q": "How do I roll back a bad release?",
+     "expected": ["docs/deployment.md"]}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "repopilot-self",
+  "description": "RepoPilot's own backend (src/main of this repository, ~55 Java files plus resources)",
+  "source": ".",
+  "include": ["src/main"],
+  "questions": [
+    {"q": "How are citations in an answer checked against the code that was retrieved?",
+     "expected": ["src/main/java/dev/repopilot/chat/CitationValidator.java"]},
+    {"q": "How are the semantic and keyword search results combined into one ranking?",
+     "expected": ["src/main/java/dev/repopilot/retrieval/ReciprocalRankFusion.java",
+                  "src/main/java/dev/repopilot/retrieval/HybridRetriever.java"]},
+    {"q": "How does the app back off and retry when the model API is rate limited?",
+     "expected": ["src/main/java/dev/repopilot/llm/NvidiaHttp.java"]},
+    {"q": "Which files and folders are skipped when a repository is indexed?",
+     "expected": ["src/main/java/dev/repopilot/indexing/FileFilter.java"]},
+    {"q": "How is Java source code split along method and class boundaries?",
+     "expected": ["src/main/java/dev/repopilot/indexing/JavaAstChunker.java"]},
+    {"q": "How is the downloaded archive unpacked safely, for example against path traversal?",
+     "expected": ["src/main/java/dev/repopilot/github/TarballExtractor.java"]},
+    {"q": "What happens to indexing jobs that were still running when the server restarted?",
+     "expected": ["src/main/java/dev/repopilot/indexing/IndexingService.java",
+                  "src/main/java/dev/repopilot/repo/RepoRepository.java"]},
+    {"q": "How is cross-site request forgery protection set up for the single-page frontend?",
+     "expected": ["src/main/java/dev/repopilot/config/SecurityConfig.java"]},
+    {"q": "How is a vague follow-up question turned into a standalone one before searching?",
+     "expected": ["src/main/java/dev/repopilot/chat/QueryRewriter.java"]},
+    {"q": "How is the overall indexing progress percentage calculated?",
+     "expected": ["src/main/java/dev/repopilot/repo/Repo.java"]}
+  ]
+}

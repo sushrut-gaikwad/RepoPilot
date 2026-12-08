@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: repopilot
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/repopilot}
+    username: ${DB_USER:repopilot}
+    password: ${DB_PASSWORD:repopilot}
+  flyway:
+    enabled: true
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            client-id: ${GITHUB_CLIENT_ID:missing}
+            client-secret: ${GITHUB_CLIENT_SECRET:missing}
+            scope: read:user,repo
+  mvc:
+    async:
+      request-timeout: 180s
+
+repopilot:
+  nvidia:
+    base-url: ${NVIDIA_BASE_URL:https://integrate.api.nvidia.com/v1}
+    api-key: ${NVIDIA_API_KEY:}
+    chat-model: ${NVIDIA_CHAT_MODEL:nvidia/nemotron-3.5-lightning-30b-a3b}
+    embedding-model: ${NVIDIA_EMBEDDING_MODEL:nvidia/nemotron-3.5-embed-1b}
+    embedding-dimensions: ${NVIDIA_EMBEDDING_DIMENSIONS:1024}
+    disable-thinking: ${NVIDIA_CHAT_DISABLE_THINKING:true}
+    embedding-batch-size: ${NVIDIA_EMBEDDING_BATCH_SIZE:32}
+    requests-per-minute: ${NVIDIA_REQUESTS_PER_MINUTE:40}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+server:
+  forward-headers-strategy: framework
